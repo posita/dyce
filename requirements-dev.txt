@@ -69,7 +69,7 @@ executing==2.2.1
     # via stack-data
 fastjsonschema==2.22.2
     # via nbformat
-filelock==4.2.1
+filelock==4.3.3
     # via
     #   python-discovery
     #   tox
