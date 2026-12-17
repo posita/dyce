@@ -245,6 +245,26 @@ extend-immutable-calls = [
   "dyce.h._QuantizeContext",
 ]
 
+[tool.tox]
+env_list = [
+    "py311", "py311-beartype",
+    "py312", "py312-beartype",
+    "py313", "py313-beartype",
+    "py314", "py314-beartype",
+    "py315", "py315-beartype",
+    "pypy311", "pypy312",
+]
+
+[tool.tox.env_run_base]
+runner = "uv-venv-lock-runner"
+commands = [["pytest", "-m", "not benchmark", { replace = "posargs", extend = true }]]
+dependency_groups = [
+    { replace = "if", condition = "factor.pypy311 or factor.pypy312", then = ["test-pypy"], extend = true },
+    { replace = "if", condition = "factor.beartype and not (factor.pypy311 or factor.pypy312)", then = ["test-beartype"], extend = true },
+    { replace = "if", condition = "not (factor.beartype or factor.pypy311 or factor.pypy312)", then = ["test"], extend = true },
+]
+package = "editable"
+
 [tool.ty.src]
 include = ["docs", "docs-src", "dyce", "helpers", "tests", "*.py"]
 exclude = ["docs-src/nb_*.py"]
