@@ -50,14 +50,21 @@ repos:
         additional_dependencies:
           - tomli
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+  - repo: local
     hooks:
       - id: ruff-check
+        name: ruff check
         entry: ruff check
         args: [--fix]
+        language: system
+        types_or: [python, pyi, jupyter, toml]
+        require_serial: true
       - id: ruff-format
+        name: ruff format
         entry: ruff format
+        language: system
+        types_or: [python, pyi, jupyter, markdown]
+        require_serial: true
 
   - repo: https://github.com/astral-sh/uv-pre-commit
     rev: 0.13.13
