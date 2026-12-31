@@ -24,18 +24,26 @@ repos:
       - id: end-of-file-fixer
         # See <https://docs.python.org/3/library/re.html#re.X>
         exclude: |
-          (?x)^(
-            docs/dyce-powered\.svg|
-            docs/images/plot_.*\.svg|
-            docs-src/perf_.*\.txt
-          )$
+          (?x)(
+            ^\.agents/|
+            ^\.claude/|
+            ^docs/(
+              dyce-powered\.svg$|
+              images/plot_.*\.svg$|
+              docs-src/perf_.*\.txt
+            )$
+          )
       - id: trailing-whitespace
         # See <https://docs.python.org/3/library/re.html#re.X>
         exclude: |
           (?x)^(
-            docs/dyce-powered\.svg|
-            docs/images/plot_.*\.svg|
-            docs-src/perf_.*\.txt
+            ^\.agents/|
+            ^\.claude/|
+            ^docs/(
+              dyce-powered\.svg$|
+              images/plot_.*\.svg$|
+              docs-src/perf_.*\.txt
+            )$
           )$
 
   - repo: meta

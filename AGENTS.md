@@ -7,13 +7,9 @@ Versions come from Git tags through `setuptools-scm`; do not edit a version file
 The code is authoritative when this guidance becomes stale.
 Update this file when durable project structure, tooling, or conventions change.
 
-## Working safely
+Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.
 
-Treat the live working tree as authoritative.
-Before editing an existing file, inspect its current working-tree, staged, and `HEAD` versions, then record and immediately recheck a content hash.
-If it changed, re-read it and preserve the newer work.
-After editing, inspect the diff and limit it to the requested regions.
-Do not stage changes unless the user asks.
+## Working safely
 
 Generated documentation files can change during `make -C docs-src`.
 Edit their source scripts rather than generated output, and verify hashes around generation when another process may be touching the tree.
@@ -75,17 +71,26 @@ Review it before changing documentation packaging.
 - Forward and reflected operator methods follow this order: `add`, `sub`, `mul`, `truediv`, `floordiv`, `mod`, `pow`, `matmul`, `lshift`, `rshift`, `and`, `or`, `xor`; then `neg`, `pos`, `abs`, `invert`.
   Top-level helper functions are alphabetized.
 
-### Write plainly
+## Write plainly
 
-Perfection is achieved, not when there is nothing more to add, but when there is nothing left to take away.
+Use Orwell's tests: know what you mean; choose concrete words; cut needless words; prefer active voice when the actor matters; and avoid stale metaphors and inflated jargon.
+Prefer minimalism and a conversational tone that prioritizes clarity over complex syntax.
+Employ short, direct sentences and plain language to make complex themes accessible to a broad audience.
+Avoid metaphor or metaphorical professional jargon in technical writing.
+Prose must be precise, consistent, and unambiguous.
+Use one authoritative term consistently to refer to a single concept.
 
-Use Orwell's tests: know what you mean; choose concrete words; cut needless words; prefer active voice when the actor matters; and avoid stale metaphors and inflated jargon. Prefer minimalism and a conversational tone that prioritizes clarity over complex syntax. Employ short, direct sentences and plain language to make complex themes accessible to a broad audience. Avoid metaphor or metaphorical professional jargon in technical writing. Prose must be precise, consistent, and unambiguous. Use one authoritative term consistently to refer to a single concept.
+Complete thoughts should be separated by periods and a single space.
+Use serial commas when appropriate.
+Colons, em-dashes, and semicolons should be used sparingly.
+For example, semicolons may be used to separate items in a complicated list, usually preceded by a colon (see, e.g., Orwell's tests above).
+Em-dashes can be used to signal the occasional brief aside or parenthetical, but parentheses are preferred.
+Longer asides belong in footnotes or sidebars.
+If the aside is relevant in context, consider instead restructuring to improve clarity or simplicity.
+If it is not relevant, omit it.
 
-Complete thoughts should be separated by periods and a single space. Colons, em-dashes, and semicolons should be used sparingly. For example, semicolons may be used to separate items in a complicated list, usually preceded by a colon (see, e.g., Orwell's tests above). Em-dashes can be used to signal the occasional aside or parenthetical, but parentheses are preferred. If the aside is relevant in context, consider instead restructuring to improve clarity or simplicity. If it is not relevant, omit it. Occasional, brief asides that providing an appropriate jab or comic relief to a frustrating or complicated topic can remain in place, but they should be very rare exceptions and always subject to approval.
-
-Avoid empty openings, recaps, motivational language, marketing adjectives, and conclusions that add no information. Do not shorten text by deleting a necessary fact or qualifier.
-
-Use ASD-STE100 Simplified Technical English, Issue 9 (January 2025), as the writing standard for new or changed technical prose. This requirement applies to documentation, runbooks, handoff material, architecture text, migration plans, pull request text, review comments, issue comments, and code comments.
+Avoid empty openings, recaps, motivational language, marketing adjectives, and conclusions that add no information.
+Do not shorten text by deleting a necessary fact or qualifier.
 
 ## Project mechanisms
 
